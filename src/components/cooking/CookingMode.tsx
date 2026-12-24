@@ -20,7 +20,10 @@ export function CookingMode({
 }: CookingModeProps) {
   const safeSteps = steps.length > 0 ? steps : ["Follow recipe instructions as prepared."];
   const [currentStep, setCurrentStep] = useState(0);
-  const [showVideo, setShowVideo] = useState(false);
+  const [showVideo, setShowVideo] = useState(true);
+  const youtubeSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(
+    `${title} recipe`
+  )}`;
 
   const isFirst = currentStep === 0;
   const isLast = currentStep === safeSteps.length - 1;
@@ -87,7 +90,7 @@ export function CookingMode({
               onClick={() => setShowVideo((v) => !v)}
               className="cursor-pointer border border-[#1E242B] bg-white px-2.5 py-1 text-xs font-bold uppercase hover:bg-[#e5dfd3]"
             >
-              {showVideo ? "Hide Video" : "Load Video"}
+              {showVideo ? "Hide Video" : "Show Video"}
             </button>
           ) : null}
         </div>
@@ -95,18 +98,32 @@ export function CookingMode({
         {youtubeVideoId && showVideo ? (
           <div className="mt-3 aspect-video w-full border-2 border-[#1E242B] bg-black">
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}`}
+              src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}?rel=0`}
               title={`${title} video guide`}
               className="h-full w-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
           </div>
         ) : (
-          <p className="mt-2 text-xs text-[#1E242B]/80">
-            {youtubeVideoId
-              ? "Click Load Video to stream the reference guide on demand."
-              : "No video ID attached—use the step-by-step instructions above."}
+          <p className="mt-2 text-sm leading-relaxed text-[#1E242B]/80">
+            {youtubeVideoId ? (
+              "Video hidden. Click Show Video to bring it back."
+            ) : (
+              <>
+                {"No embedded video for this recipe. "}
+                <a
+                  href={youtubeSearchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-[#1F6F43] underline underline-offset-2"
+                >
+                  Search YouTube for a guide
+                </a>
+              </>
+            )}
           </p>
         )}
       </section>
