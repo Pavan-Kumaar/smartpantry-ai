@@ -5,32 +5,6 @@ import { IngredientScanner } from "@/components/vision/IngredientScanner";
 import { RecipeCard } from "@/components/cooking/RecipeCard";
 import type { MealIntent, RecipeMatchCard } from "@/types/pantry-ui";
 
-interface ApiRecipeItem {
-  id: string;
-  title: string;
-  category?: string | null;
-  cuisine?: string | null;
-  prep_time_minutes?: number | null;
-  difficulty?: string | null;
-  calories_estimate?: number | null;
-  cost_tier?: string | null;
-  youtube_video_id?: string | null;
-  instructions?: string[] | null;
-  ingredients?: string[];
-}
-
-function normalizeDifficulty(
-  raw?: string | null
-): "Beginner" | "Intermediate" | "Advanced" {
-  if (raw === "Intermediate" || raw === "Advanced") return raw;
-  return "Beginner";
-}
-
-function normalizeCostTier(raw?: string | null): "$" | "$$" | "$$$" {
-  if (raw === "$$" || raw === "$$$") return raw;
-  return "$";
-}
-
 export default function HomePage() {
   const [ingredients, setIngredients] = useState<string[]>([
     "boneless chicken",
@@ -41,6 +15,7 @@ export default function HomePage() {
   const [recipes, setRecipes] = useState<RecipeMatchCard[]>([]);
   const [substitutions, setSubstitutions] = useState<Record<string, string>>({});
   const [isSearching, setIsSearching] = useState(false);
+  const [hasSearched, setHasSearched] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   async function handleSearch() {
@@ -59,38 +34,12 @@ export default function HomePage() {
         throw new Error(data.error ?? "Failed to fetch recipes.");
       }
 
-      const rawList: ApiRecipeItem[] = Array.isArray(data.recipes)
+      const list: RecipeMatchCard[] = Array.isArray(data.recipes)
         ? data.recipes
         : [];
-      const userSet = new Set(ingredients.map((i) => i.toLowerCase()));
 
-      const mapped: RecipeMatchCard[] = rawList.map((item) => {
-        const reqList = Array.isArray(item.ingredients) ? item.ingredients : [];
-        const youHave = reqList.filter((ing) => userSet.has(ing.toLowerCase()));
-        const missing = reqList.filter((ing) => !userSet.has(ing.toLowerCase()));
-        const compatibilityScore =
-          reqList.length > 0
-            ? Math.round((youHave.length / reqList.length) * 100)
-            : 0;
-
-        return {
-          id: item.id,
-          title: item.title,
-          category: item.category ?? "General",
-          cuisine: item.cuisine,
-          prepTimeMinutes: item.prep_time_minutes ?? 25,
-          difficulty: normalizeDifficulty(item.difficulty),
-          caloriesEstimate: item.calories_estimate ?? 420,
-          costTier: normalizeCostTier(item.cost_tier),
-          compatibilityScore,
-          youHave,
-          missing,
-          youtubeVideoId: item.youtube_video_id,
-          instructions: item.instructions ?? [],
-        };
-      });
-
-      setRecipes(mapped);
+      setRecipes(list);
+      setHasSearched(true);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Search failed.");
     } finally {
@@ -150,8 +99,14 @@ export default function HomePage() {
 
         {recipes.length === 0 ? (
           <div className="border-2 border-dashed border-[#1E242B] bg-[#F4F1EA] p-6 text-center text-sm">
-            Select your ingredients and click <strong>Find Recipes</strong> to see
-            compatibility matches.
+            {hasSearched ? (
+              "No recipes matched those ingredients. Try adding a staple like chicken, rice, or tomato."
+            ) : (
+              <>
+                Select your ingredients and click <strong>Find Recipes</strong> to
+                see compatibility matches.
+              </>
+            )}
           </div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2">
