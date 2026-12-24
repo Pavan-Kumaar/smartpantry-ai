@@ -61,8 +61,8 @@ export function LeftoverLogger({
     .map((i) => i.ingredient);
 
   return (
-    <section className="border-2 border-[#1E242B] bg-[#F4F1EA] p-4 text-[#1E242B] shadow-[4px_4px_0_#1E242B]">
-      <div className="mb-3 flex items-center justify-between border-b-2 border-[#1E242B] pb-2">
+    <section className="border-2 border-line bg-paper p-4 text-ink shadow-[4px_4px_0_var(--shadow)]">
+      <div className="mb-3 flex items-center justify-between border-b-2 border-line pb-2">
         <h2 className="text-sm font-bold uppercase tracking-wider">
           Leftovers & Expiry
         </h2>
@@ -70,7 +70,7 @@ export function LeftoverLogger({
           <button
             type="button"
             onClick={() => onRemixWithLeftovers(activeIngredients)}
-            className="cursor-pointer border-2 border-[#1E242B] bg-[#1F6F43] px-2.5 py-1 text-xs font-bold uppercase text-white hover:bg-[#185835]"
+            className="cursor-pointer border-2 border-line bg-brand px-2.5 py-1 text-xs font-bold uppercase text-on-color hover:bg-brand-strong"
           >
             Remix Now
           </button>
@@ -83,38 +83,38 @@ export function LeftoverLogger({
           value={ingredient}
           onChange={(e) => setIngredient(e.target.value)}
           placeholder="Leftover / item..."
-          className="border-2 border-[#1E242B] bg-white px-2.5 py-1.5 text-sm sm:col-span-2"
+          className="border-2 border-line bg-surface px-2.5 py-1.5 text-sm sm:col-span-2"
         />
         <input
           type="text"
           value={quantity}
           onChange={(e) => setQuantity(e.target.value)}
           placeholder="Qty"
-          className="border-2 border-[#1E242B] bg-white px-2.5 py-1.5 text-sm"
+          className="border-2 border-line bg-surface px-2.5 py-1.5 text-sm"
         />
         <input
           type="date"
           value={expiresAt}
           onChange={(e) => setExpiresAt(e.target.value)}
-          className="border-2 border-[#1E242B] bg-white px-2.5 py-1.5 text-sm"
+          className="border-2 border-line bg-surface px-2.5 py-1.5 text-sm"
         />
         <button
           type="submit"
           disabled={isSaving || !ingredient.trim()}
-          className="cursor-pointer border-2 border-[#1E242B] bg-[#C97A16] px-3 py-1.5 text-xs font-bold uppercase text-white hover:bg-[#a96510] disabled:opacity-50 sm:col-span-4"
+          className="cursor-pointer border-2 border-line bg-accent px-3 py-1.5 text-xs font-bold uppercase text-on-color hover:bg-accent-strong disabled:opacity-50 sm:col-span-4"
         >
           {isSaving ? "Saving..." : "Log Leftover"}
         </button>
       </form>
 
       {errorMsg && (
-        <p className="mb-3 border border-[#B43B2A] bg-white px-2 py-1 text-xs text-[#B43B2A]">
+        <p className="mb-3 border border-danger bg-surface px-2 py-1 text-xs text-danger">
           {errorMsg}
         </p>
       )}
 
       {items.length === 0 ? (
-        <p className="text-xs text-[#1E242B]/75">
+        <p className="text-xs text-ink/75">
           No leftovers logged yet. Track items expiring within 3 days to boost
           matching recipes.
         </p>
@@ -124,10 +124,10 @@ export function LeftoverLogger({
             const { status, daysRemaining } = classifyExpiry(item.expiresAt);
             const badgeStyle =
               status === "expiring-soon"
-                ? "bg-[#C97A16] text-white"
+                ? "bg-accent text-on-color"
                 : status === "expired"
-                  ? "bg-[#B43B2A] text-white"
-                  : "bg-[#1F6F43] text-white";
+                  ? "bg-danger text-on-color"
+                  : "bg-brand text-on-color";
 
             const label =
               daysRemaining === null
@@ -141,14 +141,14 @@ export function LeftoverLogger({
             return (
               <li
                 key={item.id}
-                className="flex items-center justify-between gap-2 border border-[#1E242B] bg-white px-2.5 py-1.5 text-xs"
+                className="flex items-center justify-between gap-2 border border-line bg-surface px-2.5 py-1.5 text-xs"
               >
                 <div>
                   <span className="font-bold">{item.ingredient}</span>{" "}
-                  <span className="text-[#1E242B]/70">({item.quantity})</span>
+                  <span className="text-ink/70">({item.quantity})</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className={`border border-[#1E242B] px-1.5 py-0.5 font-bold ${badgeStyle}`}>
+                  <span className={`border border-line px-1.5 py-0.5 font-bold ${badgeStyle}`}>
                     {label}
                   </span>
                   {onRemoveLeftover && (
@@ -156,7 +156,7 @@ export function LeftoverLogger({
                       type="button"
                       onClick={() => onRemoveLeftover(item.id)}
                       aria-label={`Remove ${item.ingredient}`}
-                      className="cursor-pointer border border-[#1E242B] bg-[#F4F1EA] px-1.5 py-0.5 font-bold hover:bg-[#e5dfd3]"
+                      className="cursor-pointer border border-line bg-paper px-1.5 py-0.5 font-bold hover:bg-paper-muted"
                     >
                       x
                     </button>

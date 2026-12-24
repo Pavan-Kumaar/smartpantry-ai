@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 interface CookingModeProps {
   title: string;
@@ -29,33 +30,36 @@ export function CookingMode({
   const isLast = currentStep === safeSteps.length - 1;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4 p-4 text-[#1E242B]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#1E242B] pb-3">
+    <div className="mx-auto max-w-3xl space-y-4 p-4 text-ink">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-line pb-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-[#1E242B]/70">
+          <p className="text-xs font-bold uppercase tracking-wider text-ink/70">
             {category} · {prepTimeMinutes} min
           </p>
           <h1 className="text-2xl font-bold">{title}</h1>
         </div>
-        <Link
-          href="/"
-          className="border-2 border-[#1E242B] bg-[#F4F1EA] px-3 py-1.5 text-xs font-bold uppercase hover:bg-[#e5dfd3]"
-        >
-          Back to Pantry
-        </Link>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <Link
+            href="/"
+            className="border-2 border-line bg-paper px-3 py-1.5 text-xs font-bold uppercase hover:bg-paper-muted"
+          >
+            Back to Pantry
+          </Link>
+        </div>
       </div>
 
-      <section className="border-2 border-[#1E242B] bg-[#F4F1EA] p-5 shadow-[4px_4px_0_#1E242B]">
+      <section className="border-2 border-line bg-paper p-5 shadow-[4px_4px_0_var(--shadow)]">
         <div className="mb-3 flex items-center justify-between text-xs font-bold uppercase tracking-wider">
           <span>
             Step {currentStep + 1} of {safeSteps.length}
           </span>
-          <span className="border border-[#1E242B] bg-white px-2 py-0.5">
+          <span className="border border-line bg-surface px-2 py-0.5">
             {Math.round(((currentStep + 1) / safeSteps.length) * 100)}%
           </span>
         </div>
 
-        <p className="min-h-[6rem] border-2 border-[#1E242B] bg-white p-4 text-base leading-relaxed">
+        <p className="min-h-[6rem] border-2 border-line bg-surface p-4 text-base leading-relaxed">
           {safeSteps[currentStep]}
         </p>
 
@@ -64,7 +68,7 @@ export function CookingMode({
             type="button"
             onClick={() => setCurrentStep((s) => Math.max(0, s - 1))}
             disabled={isFirst}
-            className="cursor-pointer border-2 border-[#1E242B] bg-white px-4 py-2 text-xs font-bold uppercase hover:bg-[#e5dfd3] disabled:cursor-not-allowed disabled:opacity-40"
+            className="cursor-pointer border-2 border-line bg-surface px-4 py-2 text-xs font-bold uppercase hover:bg-paper-muted disabled:cursor-not-allowed disabled:opacity-40"
           >
             Previous
           </button>
@@ -72,14 +76,14 @@ export function CookingMode({
             type="button"
             onClick={() => setCurrentStep((s) => Math.min(safeSteps.length - 1, s + 1))}
             disabled={isLast}
-            className="cursor-pointer border-2 border-[#1E242B] bg-[#1F6F43] px-4 py-2 text-xs font-bold uppercase text-white hover:bg-[#185835] disabled:cursor-not-allowed disabled:opacity-40"
+            className="cursor-pointer border-2 border-line bg-brand px-4 py-2 text-xs font-bold uppercase text-on-color hover:bg-brand-strong disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isLast ? "Finished" : "Next Step"}
           </button>
         </div>
       </section>
 
-      <section className="border-2 border-[#1E242B] bg-[#F4F1EA] p-4 shadow-[4px_4px_0_#1E242B]">
+      <section className="border-2 border-line bg-paper p-4 shadow-[4px_4px_0_var(--shadow)]">
         <div className="flex items-center justify-between">
           <h2 className="text-xs font-bold uppercase tracking-wider">
             Video Guide
@@ -88,7 +92,7 @@ export function CookingMode({
             <button
               type="button"
               onClick={() => setShowVideo((v) => !v)}
-              className="cursor-pointer border border-[#1E242B] bg-white px-2.5 py-1 text-xs font-bold uppercase hover:bg-[#e5dfd3]"
+              className="cursor-pointer border border-line bg-surface px-2.5 py-1 text-xs font-bold uppercase hover:bg-paper-muted"
             >
               {showVideo ? "Hide Video" : "Show Video"}
             </button>
@@ -96,7 +100,7 @@ export function CookingMode({
         </div>
 
         {youtubeVideoId && showVideo ? (
-          <div className="mt-3 aspect-video w-full border-2 border-[#1E242B] bg-black">
+          <div className="mt-3 aspect-video w-full border-2 border-line bg-black">
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}?rel=0`}
               title={`${title} video guide`}
@@ -108,7 +112,7 @@ export function CookingMode({
             />
           </div>
         ) : (
-          <p className="mt-2 text-sm leading-relaxed text-[#1E242B]/80">
+          <p className="mt-2 text-sm leading-relaxed text-ink/80">
             {youtubeVideoId ? (
               "Video hidden. Click Show Video to bring it back."
             ) : (
@@ -118,7 +122,7 @@ export function CookingMode({
                   href={youtubeSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-[#1F6F43] underline underline-offset-2"
+                  className="font-bold text-brand underline underline-offset-2"
                 >
                   Search YouTube for a guide
                 </a>

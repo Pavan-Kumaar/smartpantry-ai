@@ -103,8 +103,8 @@ export function IngredientScanner({
   }
 
   return (
-    <section className="border-2 border-[#1E242B] bg-[#F4F1EA] p-4 text-[#1E242B] shadow-[4px_4px_0_#1E242B]">
-      <div className="mb-3 flex items-center justify-between border-b-2 border-[#1E242B] pb-2">
+    <section className="border-2 border-line bg-paper p-4 text-ink shadow-[4px_4px_0_var(--shadow)]">
+      <div className="mb-3 flex items-center justify-between border-b-2 border-line pb-2">
         <h2 className="text-sm font-bold uppercase tracking-wider">
           Pantry Input
         </h2>
@@ -112,7 +112,7 @@ export function IngredientScanner({
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={isScanning}
-          className="cursor-pointer border-2 border-[#1E242B] bg-[#C97A16] px-3 py-1 text-xs font-bold uppercase text-white transition-colors hover:bg-[#a96510] disabled:opacity-50"
+          className="cursor-pointer border-2 border-line bg-accent px-3 py-1 text-xs font-bold uppercase text-on-color transition-colors hover:bg-accent-strong disabled:opacity-50"
         >
           {isScanning ? "Scanning..." : "Upload Photo"}
         </button>
@@ -126,19 +126,19 @@ export function IngredientScanner({
       </div>
 
       {previewUrl && (
-        <div className="mb-3 flex items-center gap-3 border border-[#1E242B] bg-white p-2">
+        <div className="mb-3 flex items-center gap-3 border border-line bg-surface p-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={previewUrl}
             alt="Compressed ingredient upload"
-            className="h-14 w-14 border border-[#1E242B] object-cover"
+            className="h-14 w-14 border border-line object-cover"
           />
           <p className="text-xs font-medium">{scanNote}</p>
         </div>
       )}
 
       {!previewUrl && scanNote && (
-        <p className="mb-3 border border-[#B43B2A] bg-white px-2 py-1 text-xs text-[#B43B2A]">
+        <p className="mb-3 border border-danger bg-surface px-2 py-1 text-xs text-danger">
           {scanNote}
         </p>
       )}
@@ -150,7 +150,7 @@ export function IngredientScanner({
           onChange={(e) => setInputValue(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Type an ingredient and press Enter..."
-          className="flex-1 border-2 border-[#1E242B] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#C97A16]"
+          className="flex-1 border-2 border-line bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
         />
         <button
           type="button"
@@ -158,14 +158,14 @@ export function IngredientScanner({
             addIngredient(inputValue);
             setInputValue("");
           }}
-          className="cursor-pointer border-2 border-[#1E242B] bg-white px-3 py-2 text-xs font-bold uppercase hover:bg-[#e5dfd3]"
+          className="cursor-pointer border-2 border-line bg-surface px-3 py-2 text-xs font-bold uppercase hover:bg-paper-muted"
         >
           Add
         </button>
       </div>
 
       <div className="mb-3">
-        <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#1E242B]/70">
+        <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-ink/70">
           Quick Staples
         </p>
         <div className="flex flex-wrap gap-1.5">
@@ -174,7 +174,7 @@ export function IngredientScanner({
               key={staple}
               type="button"
               onClick={() => addIngredient(staple)}
-              className="cursor-pointer border border-[#1E242B] bg-white px-2 py-1 text-xs hover:bg-[#e5dfd3]"
+              className="cursor-pointer border border-line bg-surface px-2 py-1 text-xs hover:bg-paper-muted"
             >
               + {staple}
             </button>
@@ -184,21 +184,21 @@ export function IngredientScanner({
 
       {ingredients.length > 0 && (
         <div className="mb-3">
-          <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-[#1E242B]/70">
+          <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-ink/70">
             Selected ({ingredients.length})
           </p>
           <div className="flex flex-wrap gap-1.5">
             {ingredients.map((item) => (
               <span
                 key={item}
-                className="inline-flex items-center gap-1.5 border border-[#1E242B] bg-[#1F6F43] px-2 py-1 text-xs font-medium text-white"
+                className="inline-flex items-center gap-1.5 border border-line bg-brand px-2 py-1 text-xs font-medium text-on-color"
               >
                 {item}
                 <button
                   type="button"
                   onClick={() => removeIngredient(item)}
                   aria-label={`Remove ${item}`}
-                  className="cursor-pointer font-bold hover:text-[#F4F1EA]"
+                  className="cursor-pointer font-bold hover:text-paper"
                 >
                   x
                 </button>
@@ -212,7 +212,7 @@ export function IngredientScanner({
         <select
           value={intent}
           onChange={(e) => onChangeIntent(e.target.value as MealIntent)}
-          className="border-2 border-[#1E242B] bg-white px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#C97A16]"
+          className="border-2 border-line bg-surface px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent"
         >
           {INTENT_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -224,7 +224,7 @@ export function IngredientScanner({
           type="button"
           onClick={onSearch}
           disabled={isSearching || ingredients.length === 0}
-          className="flex-1 cursor-pointer border-2 border-[#1E242B] bg-[#1E242B] px-4 py-2 text-sm font-bold uppercase tracking-wider text-[#F4F1EA] transition-colors hover:bg-[#333c47] disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex-1 cursor-pointer border-2 border-line bg-ink px-4 py-2 text-sm font-bold uppercase tracking-wider text-paper transition-colors hover:bg-ink-soft disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSearching ? "Matching..." : "Find Recipes"}
         </button>

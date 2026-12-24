@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { IngredientScanner } from "@/components/vision/IngredientScanner";
 import { RecipeCard } from "@/components/cooking/RecipeCard";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import type { MealIntent, RecipeMatchCard } from "@/types/pantry-ui";
 
 export default function HomePage() {
@@ -67,12 +68,15 @@ export default function HomePage() {
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-5xl space-y-6 p-4 text-[#1E242B]">
-      <header className="border-b-2 border-[#1E242B] pb-3">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#1F6F43]">
-          Zero-Credit-Burn Kitchen OS
-        </p>
-        <h1 className="text-3xl font-bold tracking-tight">SmartPantry AI</h1>
+    <main className="mx-auto min-h-screen max-w-5xl space-y-6 p-4 text-ink">
+      <header className="flex items-end justify-between gap-4 border-b-2 border-line pb-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest text-brand">
+            Zero-Credit-Burn Kitchen OS
+          </p>
+          <h1 className="text-3xl font-bold tracking-tight">SmartPantry AI</h1>
+        </div>
+        <ThemeToggle />
       </header>
 
       <IngredientScanner
@@ -85,7 +89,7 @@ export default function HomePage() {
       />
 
       {errorMsg && (
-        <p className="border-2 border-[#B43B2A] bg-white p-3 text-sm font-medium text-[#B43B2A]">
+        <p className="border-2 border-danger bg-surface p-3 text-sm font-medium text-danger">
           {errorMsg}
         </p>
       )}
@@ -98,7 +102,7 @@ export default function HomePage() {
         </div>
 
         {recipes.length === 0 ? (
-          <div className="border-2 border-dashed border-[#1E242B] bg-[#F4F1EA] p-6 text-center text-sm">
+          <div className="border-2 border-dashed border-line bg-paper p-6 text-center text-sm">
             {hasSearched ? (
               "No recipes matched those ingredients. Try adding a staple like chicken, rice, or tomato."
             ) : (
