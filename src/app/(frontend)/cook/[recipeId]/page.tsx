@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
-import { createAdminClient } from "@/lib/supabase/server";
+import { getRecipeById } from "@/lib/recipes/source";
 import { CookingMode } from "@/components/cooking/CookingMode";
 
 interface CookPageProps {
@@ -11,17 +11,9 @@ interface CookPageProps {
 async function RecipeCookLoader({ params }: CookPageProps) {
   await connection();
   const { recipeId } = await params;
-  const supabase = createAdminClient();
+  const recipe = await getRecipeById(decodeURIComponent(recipeId));
 
-  const { data: recipe, error } = await supabase
-    .from("recipes")
-    .select(
-      "id, title, category, prep_time_minutes, instructions, youtube_video_id"
-    )
-    .eq("id", recipeId)
-    .single();
-
-  if (error || !recipe) {
+  if (!recipe) {
     notFound();
   }
 
@@ -49,9 +41,9 @@ async function RecipeCookLoader({ params }: CookPageProps) {
     <CookingMode
       title={recipe.title}
       category={recipe.category ?? "General"}
-      prepTimeMinutes={recipe.prep_time_minutes ?? 25}
+      prepTimeMinutes={recipe.prepTimeMinutes}
       steps={steps}
-      youtubeVideoId={recipe.youtube_video_id}
+      youtubeVideoId={recipe.youtubeVideoId}
     />
   );
 }
