@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { getRecipeById } from "@/lib/recipes/source";
+import { searchRecipeVideoId } from "@/lib/recipes/youtube";
 import { CookingMode } from "@/components/cooking/CookingMode";
 
 interface CookPageProps {
@@ -43,7 +44,9 @@ async function RecipeCookLoader({ params }: CookPageProps) {
       category={recipe.category ?? "General"}
       prepTimeMinutes={recipe.prepTimeMinutes}
       steps={steps}
-      youtubeVideoId={recipe.youtubeVideoId}
+      youtubeVideoId={
+        recipe.youtubeVideoId ?? (await searchRecipeVideoId(recipe.title))
+      }
     />
   );
 }
