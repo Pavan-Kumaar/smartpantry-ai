@@ -53,10 +53,10 @@ async function RecipeCookLoader({ params }: CookPageProps) {
 
 export default function CookPage({ params }: CookPageProps) {
   return (
-    <main className="min-h-screen bg-[#FAF8F4] py-6">
+    <main className="min-h-screen bg-background py-6">
       <Suspense
         fallback={
-          <div className="mx-auto max-w-3xl p-4 text-sm font-bold uppercase tracking-wider text-[#1E242B]">
+          <div className="mx-auto max-w-3xl p-4 text-sm font-bold uppercase tracking-wider text-ink">
             Loading cooking mode...
           </div>
         }

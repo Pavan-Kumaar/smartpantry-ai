@@ -1,14 +1,60 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --background: #faf8f4;
   --foreground: #1e242b;
+  --surface: #ffffff;
+  --paper: #f4f1ea;
+  --paper-muted: #e5dfd3;
+  --ink: #1e242b;
+  --ink-soft: #333c47;
+  --line: #1e242b;
+  --shadow: #1e242b;
+  --brand: #1f6f43;
+  --brand-strong: #185835;
+  --accent: #c97a16;
+  --accent-strong: #a96510;
+  --danger: #b43b2a;
+  --on-color: #ffffff;
   color-scheme: light;
+}
+
+.dark {
+  --background: #13171b;
+  --foreground: #ece6da;
+  --surface: #1a1f24;
+  --paper: #1d2329;
+  --paper-muted: #2a323b;
+  --ink: #ece6da;
+  --ink-soft: #cfc8ba;
+  --line: #56616d;
+  --shadow: #050607;
+  --brand: #2f8a56;
+  --brand-strong: #25704a;
+  --accent: #d0811c;
+  --accent-strong: #b06a12;
+  --danger: #e0705e;
+  --on-color: #ffffff;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-paper: var(--paper);
+  --color-paper-muted: var(--paper-muted);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-danger: var(--danger);
+  --color-on-color: var(--on-color);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
