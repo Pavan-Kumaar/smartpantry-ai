@@ -1,29 +1,17 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
-import { cookies } from "next/headers";
-import { createServerClient as createSupabaseServerClient } from "@supabase/ssr";
+import { createAdminClient } from "@/lib/supabase/server";
 import { CookingMode } from "@/components/cooking/CookingMode";
 
 interface CookPageProps {
   params: Promise<{ recipeId: string }>;
 }
 
-export default async function CookPage({ params }: CookPageProps) {
+async function RecipeCookLoader({ params }: CookPageProps) {
+  await connection();
   const { recipeId } = await params;
-  const cookieStore = await cookies();
-  const supabase = createSupabaseServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll: () => cookieStore.getAll(),
-        setAll: (cookiesToSet) => {
-          cookiesToSet.forEach(({ name, value, options }) =>
-            cookieStore.set(name, value, options)
-          );
-        },
-      },
-    }
-  );
+  const supabase = createAdminClient();
 
   const { data: recipe, error } = await supabase
     .from("recipes")
@@ -58,14 +46,28 @@ export default async function CookPage({ params }: CookPageProps) {
     : [];
 
   return (
+    <CookingMode
+      title={recipe.title}
+      category={recipe.category ?? "General"}
+      prepTimeMinutes={recipe.prep_time_minutes ?? 25}
+      steps={steps}
+      youtubeVideoId={recipe.youtube_video_id}
+    />
+  );
+}
+
+export default function CookPage({ params }: CookPageProps) {
+  return (
     <main className="min-h-screen bg-[#FAF8F4] py-6">
-      <CookingMode
-        title={recipe.title}
-        category={recipe.category ?? "General"}
-        prepTimeMinutes={recipe.prep_time_minutes ?? 25}
-        steps={steps}
-        youtubeVideoId={recipe.youtube_video_id}
-      />
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-3xl p-4 text-sm font-bold uppercase tracking-wider text-[#1E242B]">
+            Loading cooking mode...
+          </div>
+        }
+      >
+        <RecipeCookLoader params={params} />
+      </Suspense>
     </main>
   );
 }
