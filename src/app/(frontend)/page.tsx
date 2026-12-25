@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { IngredientScanner } from "@/components/vision/IngredientScanner";
-import { classifyIngredients } from "@/components/vision/classifyIngredients";
 import { RecipeCard } from "@/components/cooking/RecipeCard";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import type { MealIntent, RecipeMatchCard } from "@/types/pantry-ui";
@@ -87,7 +86,6 @@ export default function HomePage() {
         onChangeIntent={setIntent}
         onSearch={handleSearch}
         isSearching={isSearching}
-        onClassifyImage={classifyIngredients}
       />
 
       {errorMsg && (
